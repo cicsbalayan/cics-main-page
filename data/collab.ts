@@ -11,22 +11,20 @@ export const collab: Collab = {
   shortName: "Nexus",
   title: "Built together with Nexus Innovators",
   description:
-    "This site is a joint project of the CICS Student Council and Nexus Innovators. Together we design, build, and maintain the college's online home and the student services that run on it.",
+    "Nexus Innovators is an organization of CICS students who banded together to innovate technology alongside each other. Its members take on problems from the classroom and campus to outside events like hackathons.",
   pillars: [
     {
-      title: "Design and build",
+      title: "Academics",
       description:
-        "The interactive desk setup, the camera shots, and every page section were developed together.",
+        "Problems CICS students run into in their courses and studies.",
     },
     {
-      title: "Student services",
-      description:
-        "New tools for the CICS community, from organization systems to event registration, are planned as shared projects.",
+      title: "Campus",
+      description: "Challenges in campus life and the CICS community.",
     },
     {
-      title: "Open to contributors",
-      description:
-        "CICS students who want to help build the next feature can reach out to either team.",
+      title: "Hackathons and beyond",
+      description: "Competitions and tech events outside the university.",
     },
   ],
   credit: "In collaboration with",

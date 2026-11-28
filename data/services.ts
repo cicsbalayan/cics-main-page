@@ -11,10 +11,10 @@ export const services: Service[] = [
   },
   {
     id: "service-2",
-    title: "E-Learning Portal",
+    title: "Membership Application",
     description:
-      "Access online learning materials, class schedules, and academic resources anytime, anywhere.",
-    icon: "learning",
+      "Apply online to become a CICS member. Open to every CICS student.",
+    icon: "enrollment",
     // href: "https://...
   },
   {
