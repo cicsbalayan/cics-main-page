@@ -10,7 +10,7 @@ export const announcements: Announcement[] = [
     body: "Project CLEAR (Centralized Ledger for Educational Accountability & Reporting) is the official transparency initiative of the CICS Student Council. Through a public Google Drive archive and campus Transparency Snapshots, students can access monthly financial reports, collections, expenditures, and liquidation documents. The initiative reinforces accountability, integrity, and institutional trust by ensuring financial information remains accessible to the CICS community throughout the academic year.",
     date: "This August 2026",
     category: "Transparency",
-    image: "/images/coming-soon.png",
+    image: "/images/announcements/project-clear-launch.png",
     author: "CICS SC",
   },
   {
@@ -22,7 +22,7 @@ export const announcements: Announcement[] = [
     body: "Project AlianCICS unites students, organizations, and faculty in developing sustainable digital solutions for the College of Informatics and Computing Sciences. The initiative introduces the Official CICS Balayan Website together with online services such as organization management systems, event registration, project showcases, academic resources, and other technology-driven platforms designed to improve student engagement and accessibility.",
     date: "This August 2026",
     category: "Technology",
-    image: "/images/coming-soon.png",
+    image: "/images/announcements/project-aliancics-launch.png",
     author: "CICS SC",
   },
   {
@@ -34,7 +34,7 @@ export const announcements: Announcement[] = [
     body: "Git Started is the official freshmen onboarding program of CICS. Participants will be introduced to the college's academic programs, faculty members, student organizations, campus facilities, and digital services. Through campus tours, team-building activities, and organizational presentations, new students will begin their college journey with confidence while becoming familiar with the CICS community.",
     date: "August 17, 2026",
     category: "Orientation",
-    image: "/images/coming-soon.png",
+    image: "/images/announcements/git-started-2026.png",
     author: "CICS SC",
   },
   {
@@ -46,7 +46,7 @@ export const announcements: Announcement[] = [
     body: "TECHQUEST is an academic quiz competition designed to strengthen students' understanding of Information Technology fundamentals. Participants will compete through elimination, semi-final, and championship rounds featuring progressively challenging questions on networking, programming concepts, and the history of computing. Faculty judges and a designated Quiz Master will oversee the competition to ensure fairness and academic excellence.",
     date: "October 2026",
     category: "Competition",
-    image: "/images/coming-soon.png",
+    image: "/images/announcements/techquest-it-fundamentals-challenge.png",
     author: "CICS SC",
   },
   {
@@ -58,7 +58,7 @@ export const announcements: Announcement[] = [
     body: "Project LegaCICS is a peer mentorship initiative that connects experienced Capstone students with those preparing for their own research and software development journey. The program includes mentoring sessions, documentation reviews, technical workshops, project consultations, and knowledge-sharing forums covering software architecture, research methodologies, project management, and presentation strategies.",
     date: "November 10–16, 2026",
     category: "Mentorship",
-    image: "/images/coming-soon.png",
+    image: "/images/announcements/project-legacics.png",
     author: "CICS SC",
   },
   {
@@ -70,7 +70,7 @@ export const announcements: Announcement[] = [
     body: "Project Hello, World! welcomes students back after the holiday break through a relaxing and engaging campus event. Students can participate in creative booths, mindfulness activities, casual games, gratitude stations, and the Resonance Wall—a collaborative space where everyone can share New Year's aspirations, reflections, encouragement, and messages of hope for the CICS community.",
     date: "This January 2027",
     category: "Community",
-    image: "/images/coming-soon.png",
+    image: "/images/announcements/project-hello-world-2027.png",
     author: "CICS SC",
   },
   {
@@ -82,7 +82,7 @@ export const announcements: Announcement[] = [
     body: "Commit Your Heart is a student-developed web platform where members of the BatStateU Balayan community can submit digital letters, friendship notes, appreciation messages, and anonymous confessions. All submissions are moderated to maintain a respectful environment, while selected messages may be featured on the Official CICS Balayan Website during the celebration.",
     date: "February 13–14, 2027",
     category: "Community",
-    image: "/images/coming-soon.png",
+    image: "/images/announcements/commit-your-heart-2027.png",
     author: "CICS SC",
   },
   {
@@ -94,7 +94,7 @@ export const announcements: Announcement[] = [
     body: "As part of BatStateU Balayan's 33rd Founding Anniversary, the College of Informatics and Computing Sciences will present student-developed software, websites, mobile applications, research posters, multimedia outputs, robotics, and emerging technologies through interactive exhibits and live demonstrations. The celebration also features alumni talks, recognition programs, and community engagement activities.",
     date: "This February 2027",
     category: "Celebration",
-    image: "/images/coming-soon.png",
+    image: "/images/announcements/batstateu-33-founding-anniversary.png",
     author: "CICS SC",
   },
   {
@@ -106,7 +106,7 @@ export const announcements: Announcement[] = [
     body: "Merge Ahead is the annual software exposition and competition of CICS, where students present capstone projects, academic requirements, personal projects, and competition entries aligned with the annual theme. A panel of judges will evaluate each project based on innovation, functionality, usability, technical quality, impact, and presentation, recognizing outstanding software solutions that inspire future generations of developers.",
     date: "This March 2027",
     category: "Exhibit",
-    image: "/images/coming-soon.png",
+    image: "/images/announcements/merge-ahead-software-solutions-showcase.png",
     author: "CICS SC",
   },
 ]
