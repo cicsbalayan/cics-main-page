@@ -21,7 +21,9 @@ export default function Page() {
     <div className="relative isolate min-h-svh overflow-x-clip">
       <RigStage />
       <RigHeader />
-      <div id="rig-content" className="relative z-10">
+      {/* Click-through, so desk objects behind can be hovered and clicked;
+          panels and the footer opt back in. */}
+      <div id="rig-content" className="pointer-events-none relative z-10">
         <main>
           <Hero />
           <About />

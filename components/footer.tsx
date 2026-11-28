@@ -9,7 +9,7 @@ import {
 
 export function Footer() {
   return (
-    <footer className="relative z-10 bg-background pb-16 lg:pb-0">
+    <footer className="pointer-events-auto relative z-10 bg-background pb-16 lg:pb-0">
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary-2/60 to-transparent"

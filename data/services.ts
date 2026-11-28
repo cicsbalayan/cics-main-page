@@ -23,6 +23,6 @@ export const services: Service[] = [
     description:
       "A transparent and efficient system for managing student funds and expenses, ensuring clarity and accountability.",
     icon: "library",
-    // href: "https://...
+    href: "https://cics-project-clear.vercel.app",
   },
 ]
