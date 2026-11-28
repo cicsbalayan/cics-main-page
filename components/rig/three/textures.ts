@@ -84,7 +84,6 @@ const screenCopy: Record<string, string> = {
   programs: "BS Information Technology",
   services: "Student services",
   announcements: "Latest news",
-  works: "Student works",
   officers: "Student Council",
   nexus: `CICS × ${collab.name}`,
   contact: "Join the CICS family",

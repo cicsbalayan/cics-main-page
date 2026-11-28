@@ -773,7 +773,7 @@ export function Keyboard() {
   })
 
   return (
-    <Hotspot id="works" position={[0, 0.75, 0.2]}>
+    <group position={[0, 0.75, 0.2]}>
       <Box
         size={[0.45, 0.018, 0.155]}
         position={[0, 0.009, 0]}
@@ -798,7 +798,7 @@ export function Keyboard() {
         <planeGeometry args={[0.009, 0.009]} />
         <meshBasicMaterial toneMapped={false} />
       </instancedMesh>
-    </Hotspot>
+    </group>
   )
 }
 

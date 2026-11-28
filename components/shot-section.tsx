@@ -42,6 +42,30 @@ export function ShotSection({
   )
 }
 
+/**
+ * A panel's buttons, always side by side. On phones they split the row
+ * evenly and a long label wraps inside its button instead of stacking.
+ */
+export function PanelActions({
+  children,
+  className,
+}: {
+  children: ReactNode
+  className?: string
+}) {
+  return (
+    <div
+      className={cn(
+        "grid auto-cols-fr grid-flow-col items-stretch gap-2.5 sm:flex sm:items-center sm:gap-3",
+        "max-sm:*:h-auto max-sm:*:min-h-10 max-sm:*:py-2 max-sm:*:text-center max-sm:*:leading-tight max-sm:*:whitespace-normal",
+        className
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
 export function PanelHeading({
   id,
   title,

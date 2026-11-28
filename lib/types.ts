@@ -10,17 +10,6 @@ export type Announcement = {
   author: string
 }
 
-export type Work = {
-  id: string
-  slug: string
-  title: string
-  description: string
-  tags: string[]
-  image: string
-  author: string
-  year: string
-}
-
 export type Course = {
   code: string
   title: string

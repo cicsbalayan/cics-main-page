@@ -1,7 +1,14 @@
-import { PanelHeading, ShotSection } from "@/components/shot-section"
+import { buttonVariants } from "@/components/ui/button"
+import {
+  PanelActions,
+  PanelHeading,
+  ShotSection,
+} from "@/components/shot-section"
 import { ServiceCard } from "@/components/service-card"
-import { services, site } from "@/data"
+import { cn } from "@/lib/utils"
+import { college, links, services, site } from "@/data"
 import type { Service } from "@/lib/types"
+import { RiGithubFill } from "@remixicon/react"
 
 type ServicesProps = {
   items?: Service[]
@@ -22,6 +29,26 @@ export function Services({ items = services }: ServicesProps) {
           </li>
         ))}
       </ul>
+
+      <PanelActions className="mt-2">
+        <a
+          href={links.showcase}
+          target="_blank"
+          rel="noreferrer"
+          className={cn(buttonVariants())}
+        >
+          {site.services.worksButton}
+        </a>
+        <a
+          href={college.github}
+          target="_blank"
+          rel="noreferrer"
+          className={cn(buttonVariants({ variant: "outline" }))}
+        >
+          <RiGithubFill />
+          {site.services.githubButton}
+        </a>
+      </PanelActions>
     </ShotSection>
   )
 }

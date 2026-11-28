@@ -1,5 +1,5 @@
 import { buttonVariants } from "@/components/ui/button"
-import { ShotSection } from "@/components/shot-section"
+import { PanelActions, ShotSection } from "@/components/shot-section"
 import { CollabMark } from "@/components/rig/rig-header"
 import { cn } from "@/lib/utils"
 import { college, collab, site } from "@/data"
@@ -21,7 +21,7 @@ export function Hero() {
         {site.hero.description}
       </p>
 
-      <div className="mt-7 flex flex-wrap items-center gap-3">
+      <PanelActions className="mt-7">
         <a
           href={site.hero.primaryButton.href}
           className={cn(buttonVariants({ size: "lg" }))}
@@ -37,7 +37,7 @@ export function Hero() {
         >
           {site.hero.secondaryButton.label}
         </a>
-      </div>
+      </PanelActions>
 
       <div className="mt-8 flex flex-col gap-1.5 border-t border-border pt-5 text-sm">
         <p className="flex flex-wrap items-center gap-x-2 text-muted-foreground">

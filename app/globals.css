@@ -210,7 +210,7 @@
   border-color: var(--amber);
 }
 
-/* A row inside a panel: services, works, pillars. */
+/* A row inside a panel: services, pillars. */
 @utility rig-row {
   border-top: 1px solid var(--border);
   padding-block: 1rem;

@@ -64,6 +64,8 @@ export const site = {
     description:
       "A growing lineup of services designed to support students from enrollment to graduation. Links and details are on the way.",
     comingSoon: "Coming Soon",
+    worksButton: "View student works",
+    githubButton: "Explore on GitHub",
   },
   officers: {
     badge: "Student Council",
@@ -72,14 +74,6 @@ export const site = {
       "The CICS Student Council officers working to serve, represent, and build the college community this academic year.",
     term: "AY 2026-2027",
     portfolioLabel: "View Portfolio",
-  },
-  works: {
-    badge: "Student Works",
-    title: "Projects built by CICS students",
-    description:
-      "From capstone theses to passion projects, explore the innovative work our students produce every year.",
-    exploreButton: "Explore on GitHub",
-    viewMore: "View more works",
   },
   cta: {
     title: "Become part of the CICS family",

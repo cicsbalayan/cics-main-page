@@ -1,5 +1,9 @@
 import { buttonVariants } from "@/components/ui/button"
-import { PanelHeading, ShotSection } from "@/components/shot-section"
+import {
+  PanelActions,
+  PanelHeading,
+  ShotSection,
+} from "@/components/shot-section"
 import { cn } from "@/lib/utils"
 import { college, site } from "@/data"
 import {
@@ -33,7 +37,7 @@ export function Cta() {
         </li>
       </ul>
 
-      <div className="mt-6 flex flex-wrap gap-3">
+      <PanelActions className="mt-6">
         <a
           href={`mailto:${college.email}`}
           className={cn(buttonVariants({ size: "lg" }))}
@@ -50,7 +54,7 @@ export function Cta() {
           <RiFacebookCircleLine data-icon="inline-start" />
           {site.cta.secondaryButton}
         </a>
-      </div>
+      </PanelActions>
     </ShotSection>
   )
 }

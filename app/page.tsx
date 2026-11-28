@@ -5,7 +5,6 @@ import { About } from "@/components/about"
 import { Programs } from "@/components/programs"
 import { Services } from "@/components/services"
 import { Announcements } from "@/components/announcements"
-import { Works } from "@/components/works"
 import { Officers } from "@/components/officers"
 import { Nexus } from "@/components/nexus"
 import { Cta } from "@/components/cta"
@@ -30,7 +29,6 @@ export default function Page() {
           <Programs />
           <Services />
           <Announcements />
-          <Works />
           <Officers />
           <Nexus />
           <Cta />

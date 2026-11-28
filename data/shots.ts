@@ -48,16 +48,8 @@ export const shots: Shot[] = [
     mobilePull: 1.15,
   },
   {
-    id: "works",
-    cam: 6,
-    label: "Works",
-    shotName: "Keyboard",
-    position: [-0.45, 1.12, 1.02],
-    target: [0.02, 0.77, 0.2],
-  },
-  {
     id: "officers",
-    cam: 7,
+    cam: 6,
     label: "Officers",
     shotName: "Headset",
     position: [-0.42, 1.1, 0.98],
@@ -65,7 +57,7 @@ export const shots: Shot[] = [
   },
   {
     id: "nexus",
-    cam: 8,
+    cam: 7,
     label: "Nexus",
     shotName: "Neon sign",
     position: [0.1, 1.5, 1.1],
@@ -73,7 +65,7 @@ export const shots: Shot[] = [
   },
   {
     id: "contact",
-    cam: 9,
+    cam: 8,
     label: "Contact",
     shotName: "Wide",
     position: [-1.3, 2.3, 2.6],

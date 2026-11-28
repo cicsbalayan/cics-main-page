@@ -119,7 +119,7 @@ function CamRail() {
           ))}
         </div>
         <p className="hidden shrink-0 border-l border-border px-3 type-readout text-xs text-muted-foreground xl:block">
-          Keys 1 to 9
+          Keys 1 to {shots.length}
         </p>
       </div>
     </nav>

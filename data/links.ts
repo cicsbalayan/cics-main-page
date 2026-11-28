@@ -6,7 +6,6 @@ export const links = {
     services: "#services",
     officers: "#officers",
     announcements: "#announcements",
-    works: "#works",
     nexus: "#nexus",
     contact: "#contact",
   },
@@ -21,7 +20,6 @@ export const navLinks = [
   { label: "About", href: links.sections.about },
   { label: "Services", href: links.sections.services },
   { label: "Announcements", href: links.sections.announcements },
-  { label: "Works", href: links.sections.works },
   { label: "Nexus Innovators", href: links.sections.nexus },
   { label: "Contact", href: links.sections.contact },
 ]
