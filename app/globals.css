@@ -7,6 +7,7 @@
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: var(--font-sans);
+    --font-mono: var(--font-mono);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -45,85 +46,199 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
-    --color-primary-2: oklch(0.62 0.22 285);
-    --color-primary-3: oklch(0.75 0.15 225);
+    /* Rig palette: light in this room comes from screens and LED strips. */
+    --color-primary-2: var(--violet);
+    --color-primary-3: var(--cyan);
+    --color-cyan: var(--cyan);
+    --color-violet: var(--violet);
+    --color-amber: var(--amber);
+    --color-panel: var(--panel);
 }
 
 :root {
-    --background: oklch(0.147 0.004 49.25);
-    --foreground: oklch(0.985 0.001 106.423);
-    --card: oklch(0.216 0.006 56.043);
-    --card-foreground: oklch(0.985 0.001 106.423);
-    --popover: oklch(0.216 0.006 56.043);
-    --popover-foreground: oklch(0.985 0.001 106.423);
-    --primary: oklch(0.424 0.199 265.638);
-    --primary-foreground: oklch(0.97 0.014 254.604);
-    --secondary: oklch(0.274 0.006 286.033);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.268 0.007 34.298);
-    --muted-foreground: oklch(0.709 0.01 56.259);
-    --accent: oklch(0.268 0.007 34.298);
-    --accent-foreground: oklch(0.985 0.001 106.423);
+    /* Base palette */
+    --room: #060a18;
+    --cobalt: #3a5bff;
+    --cyan: #5ce1ff;
+    --violet: #8b5cf6;
+    --amber: #ffb547; /* reserved for Nexus Innovators */
+    --text: #e6eaff;
+    --panel: rgb(8 12 30 / 0.8);
+
+    --background: var(--room);
+    --foreground: var(--text);
+    --card: #0c1230;
+    --card-foreground: var(--text);
+    --popover: #0a0f28;
+    --popover-foreground: var(--text);
+    --primary: var(--cobalt);
+    --primary-foreground: #ffffff;
+    --secondary: #141b3d;
+    --secondary-foreground: var(--text);
+    --muted: #121838;
+    --muted-foreground: #959dc4;
+    --accent: #18204a;
+    --accent-foreground: var(--text);
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.553 0.013 58.071);
-    --chart-1: oklch(0.809 0.105 251.813);
-    --chart-2: oklch(0.623 0.214 259.815);
-    --chart-3: oklch(0.546 0.245 262.881);
-    --chart-4: oklch(0.488 0.243 264.376);
-    --chart-5: oklch(0.424 0.199 265.638);
-    --radius: 0.875rem;
-    --sidebar: oklch(0.216 0.006 56.043);
-    --sidebar-foreground: oklch(0.985 0.001 106.423);
-    --sidebar-primary: oklch(0.623 0.214 259.815);
-    --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
-    --sidebar-accent: oklch(0.268 0.007 34.298);
-    --sidebar-accent-foreground: oklch(0.985 0.001 106.423);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.553 0.013 58.071);
+    --border: rgb(140 160 255 / 0.14);
+    --input: rgb(140 160 255 / 0.24);
+    --ring: var(--cyan);
+    --chart-1: var(--cyan);
+    --chart-2: var(--cobalt);
+    --chart-3: var(--violet);
+    --chart-4: #4f46e5;
+    --chart-5: #1e3a8a;
+    --radius: 0.5rem;
+    --sidebar: #0c1230;
+    --sidebar-foreground: var(--text);
+    --sidebar-primary: var(--cobalt);
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #18204a;
+    --sidebar-accent-foreground: var(--text);
+    --sidebar-border: rgb(140 160 255 / 0.14);
+    --sidebar-ring: var(--cyan);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
     @apply bg-background text-foreground;
-    }
+    font-size: 1rem;
+    line-height: 1.6;
+  }
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-    }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
+    scroll-padding-top: 4rem;
+    color-scheme: dark;
   }
-  50% {
-    transform: translateY(-12px);
+  ::selection {
+    background: color-mix(in oklch, var(--cyan) 35%, transparent);
   }
 }
 
-@utility animate-float {
-  animation: float 8s ease-in-out infinite;
+/* ------------------------------------------------------------------ */
+/* Type: Saira's width axis does the work. Wide for headings, regular  */
+/* for reading, condensed for the camera readouts.                      */
+/* ------------------------------------------------------------------ */
+
+@utility type-display {
+  font-family: var(--font-sans);
+  font-stretch: 118%;
+  font-weight: 720;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  font-size: clamp(2.25rem, 1.35rem + 3.6vw, 4.25rem);
 }
 
-@keyframes aurora {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.6;
+@utility type-title {
+  font-family: var(--font-sans);
+  font-stretch: 112%;
+  font-weight: 680;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+}
+
+@utility type-subhead {
+  font-family: var(--font-sans);
+  font-stretch: 105%;
+  font-weight: 620;
+  line-height: 1.25;
+  font-size: 1.0625rem;
+}
+
+@utility type-readout {
+  font-family: var(--font-sans);
+  font-stretch: 78%;
+  font-weight: 560;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ */
+/* Panels: page content that sits beside each camera shot.             */
+/* Corner brackets light up on the panel whose camera is live.         */
+/* ------------------------------------------------------------------ */
+
+@utility rig-panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(12px) saturate(1.15);
+  box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.8);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    border-color: rgb(140 160 255 / 0.35);
+    transition: border-color 0.4s ease, width 0.4s ease, height 0.4s ease;
   }
-  50% {
-    transform: translate3d(1.5rem, -1.5rem, 0) scale(1.15);
-    opacity: 1;
+  &::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+    border-top-left-radius: 6px;
+  }
+  &::after {
+    right: -1px;
+    bottom: -1px;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    border-bottom-right-radius: 6px;
   }
 }
 
-@utility animate-aurora {
-  animation: aurora 14s ease-in-out infinite;
+[data-live] .rig-panel::before,
+[data-live] .rig-panel::after {
+  border-color: var(--cyan);
+  width: 28px;
+  height: 28px;
+}
+
+[data-live] .rig-panel.is-nexus::before,
+[data-live] .rig-panel.is-nexus::after {
+  border-color: var(--amber);
+}
+
+/* A row inside a panel: services, works, pillars. */
+@utility rig-row {
+  border-top: 1px solid var(--border);
+  padding-block: 1rem;
+  &:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Free look: the page content steps aside so the desk can be orbited. */
+/* ------------------------------------------------------------------ */
+
+#rig-content {
+  transition: opacity 0.45s ease;
+}
+
+html[data-freelook] {
+  overflow: hidden;
+}
+
+html[data-freelook] #rig-content {
+  opacity: 0;
+  pointer-events: none !important;
+}
+
+html[data-freelook] #rig-content * {
+  pointer-events: none !important;
 }
 
 @utility scrollbar-hide {
@@ -133,23 +248,35 @@
   }
 }
 
-@media (scripting: none) {
-  .reveal-target {
-    opacity: 1 !important;
-    transform: none !important;
-  }
+@keyframes rec-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.25; }
+}
+
+@utility animate-rec {
+  animation: rec-blink 1.4s steps(1, end) infinite;
+}
+
+@keyframes cut-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@utility animate-cut {
+  animation: cut-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal-target {
-    transition: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .animate-float {
+  .animate-rec,
+  .animate-cut {
     animation: none !important;
+  }
+  #rig-content,
+  .rig-panel::before,
+  .rig-panel::after {
+    transition: none !important;
   }
 }

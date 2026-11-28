@@ -1,6 +1,5 @@
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
 import type { Service } from "@/lib/types"
+import { site } from "@/data"
 import {
   RiArrowRightUpLine,
   RiBookLine,
@@ -8,7 +7,6 @@ import {
   RiGraduationCapLine,
   RiHeadphoneLine,
   RiLifebuoyLine,
-  RiTimeLine,
   RiUserAddLine,
 } from "@remixicon/react"
 
@@ -23,49 +21,37 @@ const serviceIcons = {
 
 export function ServiceCard({ service }: { service: Service }) {
   const Icon = serviceIcons[service.icon]
-  const clickable = Boolean(service.href)
-
-  const inner = (
-    <CardContent className="flex h-full flex-col gap-3">
-      <div className="flex items-center justify-between">
-        <div className="flex size-12 items-center justify-center rounded-2xl bg-linear-to-br from-primary/30 via-primary/20 to-primary-2/30 text-primary-foreground shadow-[0_0_20px_-6px] shadow-primary/40">
-          <Icon />
-        </div>
-        {clickable && (
-          <RiArrowRightUpLine
-            data-icon="inline-end"
-            className="text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        )}
-      </div>
-      <h3 className="font-heading text-base font-semibold text-balance">
-        {service.title}
-      </h3>
-      <p className="text-sm leading-relaxed text-muted-foreground">
-        {service.description}
-      </p>
-      <div className="mt-auto flex items-center gap-1.5 border-t border-border/60 pt-3">
-        <Badge variant="outline">
-          <RiTimeLine />
-          Coming Soon
-        </Badge>
-      </div>
-    </CardContent>
-  )
-
-  if (clickable) {
-    return (
-      <a href={service.href} className="block h-full">
-        <Card className="group h-full transition-all hover:-translate-y-1 hover:shadow-lg">
-          {inner}
-        </Card>
-      </a>
-    )
-  }
+  const live = Boolean(service.href)
 
   return (
-    <Card className="group h-full transition-all hover:-translate-y-1 hover:shadow-lg">
-      {inner}
-    </Card>
+    <div className="flex gap-4">
+      <span className="grid size-10 shrink-0 place-items-center rounded-md bg-primary/20 text-cyan ring-1 ring-primary/40">
+        <Icon className="size-5" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <h3 className="type-subhead">{service.title}</h3>
+          {live ? (
+            <a
+              href={service.href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-cyan hover:underline"
+            >
+              Open
+              <RiArrowRightUpLine className="size-4" />
+              <span className="sr-only">{service.title}</span>
+            </a>
+          ) : (
+            <span className="type-readout text-sm text-muted-foreground">
+              {site.services.comingSoon}
+            </span>
+          )}
+        </div>
+        <p className="mt-1 text-sm text-pretty text-muted-foreground">
+          {service.description}
+        </p>
+      </div>
+    </div>
   )
 }

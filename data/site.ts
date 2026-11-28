@@ -6,7 +6,7 @@ export const site = {
     title: "CICS Balayan Website",
     titleTemplate: "%s | CICS BSU Balayan",
     description:
-      "Landing page of the College of Informatics and Computing Sciences — Batangas State University, The National Engineering University, Balayan Campus.",
+      "Landing page of the College of Informatics and Computing Sciences — Batangas State University, The National Engineering University, Balayan Campus. Built in collaboration with Nexus Innovators.",
   },
   header: {
     logoTagline: "BatStateU TNEU Balayan",

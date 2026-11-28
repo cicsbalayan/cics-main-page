@@ -51,7 +51,8 @@ export type Service = {
   id: string
   title: string
   description: string
-  icon: "enrollment" | "learning" | "library" | "support" | "guidance" | "research"
+  icon:
+    "enrollment" | "learning" | "library" | "support" | "guidance" | "research"
   href?: string
 }
 
@@ -74,4 +75,36 @@ export type College = {
   facebook: string
   github: string
   established: number
+}
+
+export type Vec3 = [number, number, number]
+
+export type Shot = {
+  /** Matches the id of the page section this camera films. */
+  id: string
+  cam: number
+  /** Section name shown on the camera buttons. */
+  label: string
+  /** What the camera is pointed at on the desk. */
+  shotName: string
+  position: Vec3
+  target: Vec3
+  /** How far to pull back on portrait screens. Defaults to fit-by-aspect. */
+  mobilePull?: number
+}
+
+export type CollabPillar = {
+  title: string
+  description: string
+}
+
+export type Collab = {
+  name: string
+  shortName: string
+  title: string
+  description: string
+  pillars: CollabPillar[]
+  credit: string
+  href?: string
+  logo?: string
 }

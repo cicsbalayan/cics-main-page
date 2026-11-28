@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge"
 import {
   Carousel,
   CarouselContent,
@@ -7,8 +6,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 import { OfficerCard } from "@/components/officer-card"
-import { Reveal } from "@/components/reveal"
-import { SectionHeading } from "@/components/section-heading"
+import { PanelHeading, ShotSection } from "@/components/shot-section"
 import { officers, site } from "@/data"
 import type { Officer } from "@/lib/types"
 
@@ -18,40 +16,34 @@ type OfficersProps = {
 
 export function Officers({ items = officers }: OfficersProps) {
   return (
-    <section id="officers" className="scroll-mt-20 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal>
-          <SectionHeading
-            align="center"
-            badge={site.officers.badge}
-            title={site.officers.title}
-            description={site.officers.description}
-          />
-          <div className="mt-5 flex justify-center">
-            <Badge variant="secondary">{site.officers.term}</Badge>
-          </div>
-        </Reveal>
+    <ShotSection id="officers" wide>
+      <PanelHeading
+        id="officers"
+        title={site.officers.title}
+        description={site.officers.description}
+      />
 
-        <Reveal delay={150}>
-          <Carousel
-            className="mt-12 px-6 sm:px-10"
-            opts={{ align: "start", loop: true }}
-          >
-            <CarouselContent>
-              {items.map((officer) => (
-                <CarouselItem
-                  key={officer.id}
-                  className="basis-full sm:basis-1/2 lg:basis-1/4"
-                >
-                  <OfficerCard officer={officer} />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="-left-1 sm:-left-2" />
-            <CarouselNext className="-right-1 sm:-right-2" />
-          </Carousel>
-        </Reveal>
-      </div>
-    </section>
+      <Carousel className="mt-6" opts={{ align: "start", loop: true }}>
+        <CarouselContent className="-ml-3">
+          {items.map((officer) => (
+            <CarouselItem
+              key={officer.id}
+              className="basis-1/2 pl-3 sm:basis-1/3 lg:basis-1/2 xl:basis-1/3"
+            >
+              <OfficerCard officer={officer} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <p className="text-sm text-muted-foreground">
+            {items.length} officers, {site.officers.term}
+          </p>
+          <div className="flex gap-2">
+            <CarouselPrevious className="static inset-auto my-0 size-9 rounded-md" />
+            <CarouselNext className="static inset-auto my-0 size-9 rounded-md" />
+          </div>
+        </div>
+      </Carousel>
+    </ShotSection>
   )
 }

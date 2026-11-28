@@ -1,6 +1,5 @@
 import { AnnouncementCard } from "@/components/announcement-card"
-import { Reveal } from "@/components/reveal"
-import { SectionHeading } from "@/components/section-heading"
+import { PanelHeading, ShotSection } from "@/components/shot-section"
 import {
   Carousel,
   CarouselContent,
@@ -17,36 +16,32 @@ type AnnouncementsProps = {
 
 export function Announcements({ items = announcements }: AnnouncementsProps) {
   return (
-    <section id="announcements" className="scroll-mt-20 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal>
-          <SectionHeading
-            badge={site.announcements.badge}
-            title={site.announcements.title}
-            description={site.announcements.description}
-          />
-        </Reveal>
+    <ShotSection id="announcements" wide>
+      <PanelHeading
+        id="announcements"
+        title={site.announcements.title}
+        description={site.announcements.description}
+      />
 
-        <Reveal delay={150}>
-          <Carousel
-            className="mt-12 px-6 sm:px-10"
-            opts={{ align: "start", loop: true }}
-          >
-            <CarouselContent>
-              {items.map((announcement) => (
-                <CarouselItem
-                  key={announcement.id}
-                  className="basis-full sm:basis-1/2 lg:basis-1/3"
-                >
-                  <AnnouncementCard announcement={announcement} />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="-left-1 sm:-left-2" />
-            <CarouselNext className="-right-1 sm:-right-2" />
-          </Carousel>
-        </Reveal>
-      </div>
-    </section>
+      <Carousel className="mt-6" opts={{ align: "start", loop: true }}>
+        <CarouselContent className="-ml-3">
+          {items.map((announcement) => (
+            <CarouselItem
+              key={announcement.id}
+              className="basis-[88%] pl-3 sm:basis-[62%] lg:basis-[88%] xl:basis-[62%]"
+            >
+              <AnnouncementCard announcement={announcement} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <p className="text-sm text-muted-foreground">{items.length} posts</p>
+          <div className="flex gap-2">
+            <CarouselPrevious className="static inset-auto my-0 size-9 rounded-md" />
+            <CarouselNext className="static inset-auto my-0 size-9 rounded-md" />
+          </div>
+        </div>
+      </Carousel>
+    </ShotSection>
   )
 }

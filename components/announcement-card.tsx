@@ -1,59 +1,43 @@
 import Image from "next/image"
 import Link from "next/link"
 
-import { Card, CardContent } from "@/components/ui/card"
 import { site } from "@/data"
 import type { Announcement } from "@/lib/types"
-import {
-  RiArrowRightLine,
-  RiCalendarEventLine,
-  RiUserStarLine,
-} from "@remixicon/react"
 
-export function AnnouncementCard({ announcement }: { announcement: Announcement }) {
+export function AnnouncementCard({
+  announcement,
+}: {
+  announcement: Announcement
+}) {
   return (
     <Link
       href={`/announcements/${announcement.slug}`}
-      className="block h-full rounded-4xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-card/70 transition-colors hover:border-cyan/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
     >
-      <Card className="group h-full transition-all hover:-translate-y-1 hover:shadow-lg">
-        <div className="relative aspect-[16/9] overflow-hidden">
-          <Image
-            src={announcement.image}
-            alt={announcement.title}
-            fill
-            loading="eager"
-            sizes="(max-width: 640px) 100vw, 50vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-linear-to-t from-primary-2/40 via-primary/10 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100"
-          />
-        </div>
-        <CardContent className="flex flex-1 flex-col gap-3">
-          <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1">
-              <RiCalendarEventLine className="size-3.5" />
-              {announcement.date}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <RiUserStarLine className="size-3.5" />
-              {announcement.author}
-            </span>
-          </div>
-          <h3 className="font-heading text-lg font-semibold text-balance">
-            {announcement.title}
-          </h3>
-          <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-            {announcement.excerpt}
-          </p>
-          <span className="mt-auto inline-flex w-fit items-center gap-1 text-sm font-medium text-white group-hover:underline">
-            {site.announcements.readMore}
-            <RiArrowRightLine className="size-4" />
-          </span>
-        </CardContent>
-      </Card>
+      <div className="relative aspect-[16/9] overflow-hidden">
+        <Image
+          src={announcement.image}
+          alt=""
+          fill
+          sizes="(max-width: 640px) 85vw, 360px"
+          className="object-cover"
+        />
+        <span className="absolute top-2 left-2 rounded-sm bg-[rgb(6_10_24/0.85)] px-2 py-0.5 text-xs font-medium text-cyan">
+          {announcement.category}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-4">
+        <p className="text-xs text-muted-foreground">{announcement.date}</p>
+        <h3 className="type-subhead text-base text-balance">
+          {announcement.title}
+        </h3>
+        <p className="line-clamp-3 text-sm text-pretty text-muted-foreground">
+          {announcement.excerpt}
+        </p>
+        <span className="mt-auto pt-1 text-sm font-medium text-cyan group-hover:underline">
+          {site.announcements.readMore}
+        </span>
+      </div>
     </Link>
   )
 }

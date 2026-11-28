@@ -1,6 +1,5 @@
 import Image from "next/image"
 
-import { Card, CardContent } from "@/components/ui/card"
 import { site } from "@/data"
 import type { Officer } from "@/lib/types"
 import { RiArrowRightUpLine } from "@remixicon/react"
@@ -14,43 +13,42 @@ export function OfficerCard({ officer }: { officer: Officer }) {
     .toUpperCase()
 
   return (
-    <Card className="group relative h-full min-h-80 overflow-hidden transition-all hover:-translate-y-1 hover:shadow-lg">
+    <div className="relative aspect-[3/4] overflow-hidden rounded-md ring-1 ring-border">
       {officer.image ? (
         <Image
           src={officer.image}
           alt={officer.name}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(max-width: 640px) 45vw, 200px"
+          className="object-cover"
         />
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center bg-linear-to-br from-primary via-primary-2 to-primary-3 font-heading text-3xl font-semibold text-primary-foreground">
+        <div className="absolute inset-0 grid place-items-center bg-linear-to-br from-primary via-violet to-cyan text-2xl font-semibold text-white">
           {initials}
         </div>
       )}
       <div
         aria-hidden
-        className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-black/10"
+        className="absolute inset-0 bg-linear-to-t from-[rgb(6_10_24/0.95)] via-[rgb(6_10_24/0.3)] to-transparent"
       />
-      <CardContent className="relative flex h-full flex-col items-start justify-end ">
-        <h3 className="font-heading text-md font-semibold text-balance uppercase text-white">
-          {officer.name}
+      <div className="absolute inset-x-0 bottom-0 p-3">
+        <h3 className="text-sm leading-tight font-semibold text-balance text-white [font-stretch:108%]">
+          {officer.name.trim()}
         </h3>
-        <p className="text-xs font-light tracking-wide text-white/60">
-          {officer.position}
-        </p>
+        <p className="mt-0.5 text-xs text-white/65">{officer.position}</p>
         {officer.portfolio && (
           <a
             href={officer.portfolio}
             target="_blank"
             rel="noreferrer"
-            className="mt-2 inline-flex items-center gap-1 text-xs  text-white transition-colors hover:text-white/70"
+            className="mt-1.5 inline-flex items-center gap-0.5 text-xs font-medium text-cyan hover:underline"
           >
             {site.officers.portfolioLabel}
-            <RiArrowRightUpLine data-icon="inline-end" />
+            <RiArrowRightUpLine className="size-3.5" />
+            <span className="sr-only">of {officer.name.trim()}</span>
           </a>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }

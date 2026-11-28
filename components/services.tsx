@@ -1,5 +1,4 @@
-import { Reveal } from "@/components/reveal"
-import { SectionHeading } from "@/components/section-heading"
+import { PanelHeading, ShotSection } from "@/components/shot-section"
 import { ServiceCard } from "@/components/service-card"
 import { services, site } from "@/data"
 import type { Service } from "@/lib/types"
@@ -10,25 +9,19 @@ type ServicesProps = {
 
 export function Services({ items = services }: ServicesProps) {
   return (
-    <section id="services" className="scroll-mt-20 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal>
-          <SectionHeading
-            align="center"
-            badge={site.services.badge}
-            title={site.services.title}
-            description={site.services.description}
-          />
-        </Reveal>
-
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((service, index) => (
-            <Reveal key={service.id} delay={(index % 3) * 100}>
-              <ServiceCard service={service} />
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
+    <ShotSection id="services">
+      <PanelHeading
+        id="services"
+        title={site.services.title}
+        description={site.services.description}
+      />
+      <ul className="mt-6 border-t border-border pt-5">
+        {items.map((service) => (
+          <li key={service.id} className="rig-row">
+            <ServiceCard service={service} />
+          </li>
+        ))}
+      </ul>
+    </ShotSection>
   )
 }

@@ -45,10 +45,10 @@ export default async function AnnouncementPage({
 
   return (
     <div className="relative isolate min-h-svh overflow-x-clip">
-      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute top-1/4 -left-40 h-96 w-96 rounded-full bg-linear-to-br from-primary/20 via-primary-2/15 to-primary-3/10 blur-3xl" />
-        <div className="absolute right-0 bottom-1/4 h-80 w-80 rounded-full bg-linear-to-tr from-primary-2/20 to-primary-3/10 blur-3xl" />
-      </div>
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(60%_45%_at_75%_10%,rgb(58_91_255/0.22),transparent_70%),radial-gradient(40%_40%_at_10%_70%,rgb(139_92_246/0.14),transparent_70%)]"
+      />
       <SiteHeader />
       <main>
         <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
@@ -72,14 +72,14 @@ export default async function AnnouncementPage({
             </span>
           </div>
 
-          <h1 className="mt-4 font-heading text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl">
+          <h1 className="mt-4 type-title text-balance sm:text-4xl lg:text-5xl">
             {announcement.title}
           </h1>
           <p className="mt-4 text-lg font-medium text-pretty text-foreground/90">
             {announcement.excerpt}
           </p>
 
-          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-4xl ring-1 ring-foreground/10">
+          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-lg ring-1 ring-border">
             <Image
               src={announcement.image}
               alt={announcement.title}

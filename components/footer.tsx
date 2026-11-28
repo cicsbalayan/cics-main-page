@@ -1,4 +1,4 @@
-import { navLinks, college, programs, site, links } from "@/data"
+import { navLinks, college, collab, programs, site, links } from "@/data"
 import Image from "next/image"
 import {
   RiFacebookCircleLine,
@@ -9,12 +9,12 @@ import {
 
 export function Footer() {
   return (
-    <footer className="relative">
+    <footer className="relative z-10 bg-background pb-16 lg:pb-0">
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary-2/60 to-transparent"
       />
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-10 lg:pb-24">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <div className="flex items-center gap-2.5">
@@ -25,12 +25,27 @@ export function Footer() {
                 height={36}
                 className="size-9 object-contain [filter:drop-shadow(0_0_8px_color-mix(in_oklch,var(--primary)_50%,transparent))]"
               />
-              <span className="font-heading text-sm font-semibold">
+              <span className="text-sm font-semibold [font-stretch:115%]">
                 {college.shortName}
               </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               {site.footer.description}
+            </p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              {collab.credit}{" "}
+              {collab.href ? (
+                <a
+                  href={collab.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-amber hover:underline"
+                >
+                  {collab.name}
+                </a>
+              ) : (
+                <span className="font-medium text-amber">{collab.name}</span>
+              )}
             </p>
             <div className="mt-5 flex items-center gap-2">
               <a
@@ -55,14 +70,12 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-heading text-sm font-semibold">
-              {site.footer.navigate}
-            </h3>
+            <h3 className="text-sm font-semibold">{site.footer.navigate}</h3>
             <ul className="mt-4 flex flex-col gap-2.5">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.href}
+                    href={`/${link.href}`}
                     className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {link.label}
@@ -73,14 +86,12 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-heading text-sm font-semibold">
-              {site.footer.programs}
-            </h3>
+            <h3 className="text-sm font-semibold">{site.footer.programs}</h3>
             <ul className="mt-4 flex flex-col gap-2.5">
               {programs.map((program) => (
                 <li key={program.code}>
                   <a
-                    href={links.sections.about}
+                    href={`/${links.sections.programs}`}
                     className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {program.code} · {program.title.replace("BS in ", "")}
@@ -111,9 +122,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-heading text-sm font-semibold">
-              {site.footer.contact}
-            </h3>
+            <h3 className="text-sm font-semibold">{site.footer.contact}</h3>
             <ul className="mt-4 flex flex-col gap-3 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <RiMapPin2Line className="mt-0.5 size-4 shrink-0" />
@@ -137,7 +146,7 @@ export function Footer() {
             © {new Date().getFullYear()} {college.name}. {site.footer.rights}
           </p>
           <p>
-            {college.university} · {college.tagline}
+            {college.university}, {college.tagline}
           </p>
         </div>
       </div>

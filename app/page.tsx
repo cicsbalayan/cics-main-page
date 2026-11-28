@@ -1,47 +1,40 @@
-import { Suspense } from "react"
-import dynamic from "next/dynamic"
-
-import { SiteHeader } from "@/components/site-header"
+import { RigHeader } from "@/components/rig/rig-header"
+import { RigStage } from "@/components/rig/rig-stage"
 import { Hero } from "@/components/hero"
 import { About } from "@/components/about"
 import { Programs } from "@/components/programs"
 import { Services } from "@/components/services"
+import { Announcements } from "@/components/announcements"
+import { Works } from "@/components/works"
 import { Officers } from "@/components/officers"
-import { LazyAnnouncements } from "@/components/lazy-announcements"
-import { SectionSkeleton } from "@/components/section-skeleton"
+import { Nexus } from "@/components/nexus"
+import { Cta } from "@/components/cta"
+import { Footer } from "@/components/footer"
 
-const Works = dynamic(() => import("@/components/works").then((mod) => mod.Works))
-const Cta = dynamic(() => import("@/components/cta").then((mod) => mod.Cta))
-const Footer = dynamic(() =>
-  import("@/components/footer").then((mod) => mod.Footer)
-)
-
+/**
+ * The page is a tour of a 3D desk setup. Every section has its own
+ * camera (see data/shots.ts); scrolling, the camera buttons, number keys
+ * and clicking objects in the scene all cut between them.
+ */
 export default function Page() {
   return (
     <div className="relative isolate min-h-svh overflow-x-clip">
-      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute top-1/4 -left-40 h-96 w-96 rounded-full bg-linear-to-br from-primary/20 via-primary-2/15 to-primary-3/10 blur-3xl" />
-        <div className="absolute right-0 bottom-1/4 h-80 w-80 rounded-full bg-linear-to-tr from-primary-2/20 to-primary-3/10 blur-3xl" />
-        <div className="absolute top-2/3 left-1/3 h-72 w-72 rounded-full bg-linear-to-b from-primary-3/10 to-primary-2/15 blur-3xl" />
-      </div>
-      <SiteHeader />
-      <main>
-        <Hero />
-        <About />
-        <Programs />
-        <Services />
-        <LazyAnnouncements />
-        <Suspense fallback={<SectionSkeleton cardCount={3} />}>
+      <RigStage />
+      <RigHeader />
+      <div id="rig-content" className="relative z-10">
+        <main>
+          <Hero />
+          <About />
+          <Programs />
+          <Services />
+          <Announcements />
           <Works />
-        </Suspense>
-        <Officers />
-        <Suspense fallback={<SectionSkeleton cardCount={1} />}>
+          <Officers />
+          <Nexus />
           <Cta />
-        </Suspense>
-      </main>
-      <Suspense fallback={null}>
+        </main>
         <Footer />
-      </Suspense>
+      </div>
     </div>
   )
 }
