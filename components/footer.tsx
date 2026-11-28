@@ -15,7 +15,7 @@ export function Footer() {
         className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary-2/60 to-transparent"
       />
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-10 lg:pb-24">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.1fr_1.1fr_1.5fr]">
           <div>
             <div className="flex items-center gap-2.5">
               <Image
@@ -98,6 +98,12 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-semibold">{site.footer.links}</h3>
+            <ul className="mt-4 flex flex-col gap-2.5">
               <li>
                 <a
                   href={college.facebook}

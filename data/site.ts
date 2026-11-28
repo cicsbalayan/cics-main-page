@@ -85,6 +85,7 @@ export const site = {
     description: `The student body and academic programs of the ${college.name}, ${college.university}, ${college.tagline} — ${college.campus}.`,
     navigate: "Navigate",
     programs: "Programs",
+    links: "Links",
     contact: "Contact",
     facebook: "CICS Balayan on Facebook",
     github: "CICS on GitHub",
