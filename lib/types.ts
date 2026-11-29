@@ -41,7 +41,13 @@ export type Service = {
   title: string
   description: string
   icon:
-    "enrollment" | "learning" | "library" | "support" | "guidance" | "research"
+    | "enrollment"
+    | "learning"
+    | "library"
+    | "support"
+    | "guidance"
+    | "research"
+    | "photo"
   href?: string
 }
 

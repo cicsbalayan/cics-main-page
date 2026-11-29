@@ -25,4 +25,12 @@ export const services: Service[] = [
     icon: "library",
     href: "https://cics-project-clear.vercel.app",
   },
+  {
+    id: "service-4",
+    title: "Dp Blast Generator",
+    description:
+      "Put your photo in your organization's official frame and get a ready-to-post caption for campus events and campaigns.",
+    icon: "photo",
+    href: "https://db-blast-generator.vercel.app",
+  },
 ]

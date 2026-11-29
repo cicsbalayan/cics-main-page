@@ -9,6 +9,7 @@ import {
   RiFlaskLine,
   RiGraduationCapLine,
   RiHeadphoneLine,
+  RiImageEditLine,
   RiLifebuoyLine,
   RiUserAddLine,
 } from "@remixicon/react"
@@ -20,6 +21,7 @@ const serviceIcons = {
   support: RiHeadphoneLine,
   guidance: RiLifebuoyLine,
   research: RiFlaskLine,
+  photo: RiImageEditLine,
 } as const
 
 export function ServiceCard({ service }: { service: Service }) {
