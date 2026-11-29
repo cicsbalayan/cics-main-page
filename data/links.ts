@@ -13,6 +13,15 @@ export const links = {
   facebook: "https://www.facebook.com/profile.php?id=100084500627672",
   github: "https://github.com/cicsbalayan",
   showcase: "https://digital-showcase-web.vercel.app/",
+  membership: "/membership",
+  // Rebuilt by the cics-membership-app GitHub Actions on every push to main.
+  membershipApp: {
+    android:
+      "https://github.com/cicsbalayan/cics-membership-app/releases/download/app-latest/cics-membership.apk",
+    ios: "https://github.com/cicsbalayan/cics-membership-app/releases/download/app-latest/cics-membership-unsigned.ipa",
+    release:
+      "https://github.com/cicsbalayan/cics-membership-app/releases/tag/app-latest",
+  },
 }
 
 export const navLinks = [

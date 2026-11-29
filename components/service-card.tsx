@@ -1,6 +1,9 @@
+import Link from "next/link"
+
 import type { Service } from "@/lib/types"
 import { site } from "@/data"
 import {
+  RiArrowRightLine,
   RiArrowRightUpLine,
   RiBookLine,
   RiFlaskLine,
@@ -22,6 +25,8 @@ const serviceIcons = {
 export function ServiceCard({ service }: { service: Service }) {
   const Icon = serviceIcons[service.icon]
   const live = Boolean(service.href)
+  // Pages on this site open in place; other services open in a new tab.
+  const internal = service.href?.startsWith("/") ?? false
 
   return (
     <div className="flex gap-4">
@@ -31,7 +36,16 @@ export function ServiceCard({ service }: { service: Service }) {
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <h3 className="type-subhead">{service.title}</h3>
-          {live ? (
+          {live && internal ? (
+            <Link
+              href={service.href!}
+              className="inline-flex items-center gap-1 text-sm font-medium text-cyan hover:underline"
+            >
+              Open
+              <RiArrowRightLine className="size-4" />
+              <span className="sr-only">{service.title}</span>
+            </Link>
+          ) : live ? (
             <a
               href={service.href}
               target="_blank"

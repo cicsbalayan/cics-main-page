@@ -67,6 +67,54 @@ export const site = {
     worksButton: "View student works",
     githubButton: "Explore on GitHub",
   },
+  membership: {
+    badge: "Membership",
+    platforms: "Android · iPhone",
+    title: "Become a CICS member",
+    description:
+      "Apply from your phone with the CICS Membership app. Sign in with your school email, send your details, and get a digital member ID once the Student Council approves you.",
+    backLabel: "Back to services",
+    download: {
+      title: "Get the app",
+      android: {
+        label: "Android",
+        button: "Download APK",
+        note: "Open the file on your phone. If Android asks, allow your browser to install unknown apps.",
+      },
+      ios: {
+        label: "iPhone",
+        button: "Download IPA",
+        note: "Not on the App Store yet. This build is unsigned, so install it with AltStore or Sideloadly using your Apple ID.",
+      },
+      qr: "On a computer? Scan this with your Android phone to download the app.",
+      allBuilds: "All builds on GitHub",
+    },
+    steps: {
+      title: "How to apply",
+      items: [
+        {
+          title: "Install the app",
+          body: "Download it for Android or iPhone from this page.",
+        },
+        {
+          title: "Create your account",
+          body: "Sign up with your @g.batstate-u.edu.ph school email. Other email addresses are not accepted.",
+        },
+        {
+          title: "Fill out the application",
+          body: "Enter your full name, SR code, year level, and section. Your contact number is optional.",
+        },
+        {
+          title: "Wait for the council's review",
+          body: "The CICS Student Council checks your details. The app shows whether your application is pending, approved, or needs changes.",
+        },
+        {
+          title: "Get your digital member ID",
+          body: "Once you are approved, your member number and a QR code appear in the app. Anyone can scan the QR code to confirm your membership is active.",
+        },
+      ],
+    },
+  },
   officers: {
     badge: "Student Council",
     title: "Meet the officers of this term",

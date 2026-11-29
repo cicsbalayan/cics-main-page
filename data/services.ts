@@ -13,9 +13,9 @@ export const services: Service[] = [
     id: "service-2",
     title: "Membership Application",
     description:
-      "Apply online to become a CICS member. Open to every CICS student.",
+      "Apply for CICS membership through the CICS Membership app for Android and iPhone. Open to every CICS student.",
     icon: "enrollment",
-    // href: "https://...
+    href: "/membership",
   },
   {
     id: "service-3",
