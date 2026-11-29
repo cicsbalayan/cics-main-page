@@ -43,8 +43,8 @@ export const announcements: Announcement[] = [
     title: "TECHQUEST: IT Fundamentals Challenge",
     excerpt:
       "Put your IT knowledge to the test in an exciting academic competition covering networking, programming, and computing fundamentals.",
-    body: "TECHQUEST is an academic quiz competition designed to strengthen students' understanding of Information Technology fundamentals. Participants will compete through elimination, semi-final, and championship rounds featuring progressively challenging questions on networking, programming concepts, and the history of computing. Faculty judges and a designated Quiz Master will oversee the competition to ensure fairness and academic excellence.",
-    date: "October 2026",
+    body: "TECHQUEST is an academic quiz competition designed to strengthen students' understanding of Information Technology fundamentals. Participants will compete through elimination, semi-final, and championship rounds featuring progressively challenging questions on Mathematical and Logical concepts, and the ability to present their problem solving skills through pitching. Faculty judges and a designated Quiz Master will oversee the competition to ensure fairness and academic excellence.",
+    date: "November 2026",
     category: "Competition",
     image: "/images/announcements/techquest-it-fundamentals-challenge.png",
     author: "CICS SC",
@@ -56,7 +56,7 @@ export const announcements: Announcement[] = [
     excerpt:
       "Experienced Capstone students are ready to mentor the next generation through workshops, consultations, and knowledge-sharing sessions.",
     body: "Project LegaCICS is a peer mentorship initiative that connects experienced Capstone students with those preparing for their own research and software development journey. The program includes mentoring sessions, documentation reviews, technical workshops, project consultations, and knowledge-sharing forums covering software architecture, research methodologies, project management, and presentation strategies.",
-    date: "November 10–16, 2026",
+    date: "December 2026",
     category: "Mentorship",
     image: "/images/announcements/project-legacics.png",
     author: "CICS SC",
