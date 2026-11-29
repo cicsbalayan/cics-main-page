@@ -74,6 +74,10 @@ export const site = {
     description:
       "Apply from your phone with the CICS Membership app. Sign in with your school email, send your details, and get a digital member ID once the Student Council approves you.",
     backLabel: "Back to services",
+    fee: {
+      label: "Membership fee",
+      amount: "₱50",
+    },
     download: {
       title: "Get the app",
       android: {

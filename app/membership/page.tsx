@@ -80,6 +80,12 @@ export default function MembershipPage() {
               <p className="mt-4 text-lg text-pretty text-foreground/90">
                 {copy.description}
               </p>
+              <dl className="mt-6 inline-flex items-baseline gap-4 rounded-md border border-border bg-panel px-4 py-3">
+                <dt className="type-readout text-sm text-muted-foreground uppercase">
+                  {copy.fee.label}
+                </dt>
+                <dd className="type-title text-cyan">{copy.fee.amount}</dd>
+              </dl>
             </div>
           </header>
 

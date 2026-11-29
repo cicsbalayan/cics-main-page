@@ -13,7 +13,7 @@ export const services: Service[] = [
     id: "service-2",
     title: "Membership Application",
     description:
-      "Apply for CICS membership through the CICS Membership app for Android and iPhone. Open to every CICS student.",
+      "Apply for CICS membership through the CICS Membership app for Android and iPhone. Open to every CICS student for a ₱50 membership fee.",
     icon: "enrollment",
     href: "/membership",
   },
