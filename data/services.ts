@@ -1,5 +1,10 @@
 import type { Service } from "@/lib/types"
 
+/**
+ * Fallback only. The live list is managed in the membership admin console
+ * (Website services) and loaded by lib/services.ts; this copy shows only
+ * when the console can't be reached. No need to edit it to add a service.
+ */
 export const services: Service[] = [
   {
     id: "service-1",

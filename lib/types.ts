@@ -36,18 +36,33 @@ export type Program = {
   curriculum: CurriculumSemester[]
 }
 
+/** Keep in sync with SITE_ICONS in cics-membership-admin's lib/site-service-info.ts. */
+export const SERVICE_ICONS = [
+  "enrollment",
+  "learning",
+  "library",
+  "support",
+  "guidance",
+  "research",
+  "photo",
+  "finance",
+  "calendar",
+  "code",
+  "chat",
+  "announcement",
+  "team",
+  "print",
+  "link",
+] as const
+
+export type ServiceIcon = (typeof SERVICE_ICONS)[number]
+
 export type Service = {
   id: string
   title: string
   description: string
-  icon:
-    | "enrollment"
-    | "learning"
-    | "library"
-    | "support"
-    | "guidance"
-    | "research"
-    | "photo"
+  icon: ServiceIcon
+  /** Missing while the service is "Coming soon". */
   href?: string
 }
 

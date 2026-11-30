@@ -6,15 +6,13 @@ import {
 } from "@/components/shot-section"
 import { ServiceCard } from "@/components/service-card"
 import { cn } from "@/lib/utils"
-import { college, links, services, site } from "@/data"
-import type { Service } from "@/lib/types"
+import { college, links, site } from "@/data"
+import { getServices } from "@/lib/services"
 import { RiGithubFill } from "@remixicon/react"
 
-type ServicesProps = {
-  items?: Service[]
-}
-
-export function Services({ items = services }: ServicesProps) {
+/** The list comes from the admin console's Website services page. */
+export async function Services() {
+  const items = await getServices()
   return (
     <ShotSection id="services">
       <PanelHeading
@@ -28,6 +26,11 @@ export function Services({ items = services }: ServicesProps) {
             <ServiceCard service={service} />
           </li>
         ))}
+        {items.length === 0 && (
+          <li className="text-sm text-muted-foreground">
+            {site.services.empty}
+          </li>
+        )}
       </ul>
 
       <PanelActions className="mt-2">

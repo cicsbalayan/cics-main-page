@@ -64,6 +64,7 @@ export const site = {
     description:
       "A growing lineup of services designed to support students from enrollment to graduation. Links and details are on the way.",
     comingSoon: "Coming Soon",
+    empty: "New services are on the way. Check back soon.",
     worksButton: "View student works",
     githubButton: "Explore on GitHub",
   },

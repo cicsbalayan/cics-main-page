@@ -1,20 +1,28 @@
 import Link from "next/link"
 
-import type { Service } from "@/lib/types"
+import type { Service, ServiceIcon } from "@/lib/types"
 import { site } from "@/data"
 import {
   RiArrowRightLine,
   RiArrowRightUpLine,
   RiBookLine,
+  RiCalendarEventLine,
+  RiChat3Line,
+  RiCodeSSlashLine,
   RiFlaskLine,
   RiGraduationCapLine,
   RiHeadphoneLine,
   RiImageEditLine,
   RiLifebuoyLine,
+  RiLinkM,
+  RiMegaphoneLine,
+  RiPrinterLine,
+  RiTeamLine,
   RiUserAddLine,
+  RiWallet3Line,
 } from "@remixicon/react"
 
-const serviceIcons = {
+const serviceIcons: Record<ServiceIcon, typeof RiLinkM> = {
   enrollment: RiUserAddLine,
   learning: RiGraduationCapLine,
   library: RiBookLine,
@@ -22,10 +30,18 @@ const serviceIcons = {
   guidance: RiLifebuoyLine,
   research: RiFlaskLine,
   photo: RiImageEditLine,
-} as const
+  finance: RiWallet3Line,
+  calendar: RiCalendarEventLine,
+  code: RiCodeSSlashLine,
+  chat: RiChat3Line,
+  announcement: RiMegaphoneLine,
+  team: RiTeamLine,
+  print: RiPrinterLine,
+  link: RiLinkM,
+}
 
 export function ServiceCard({ service }: { service: Service }) {
-  const Icon = serviceIcons[service.icon]
+  const Icon = serviceIcons[service.icon] ?? RiLinkM
   const live = Boolean(service.href)
   // Pages on this site open in place; other services open in a new tab.
   const internal = service.href?.startsWith("/") ?? false
